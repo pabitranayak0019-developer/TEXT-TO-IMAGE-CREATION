@@ -1,0 +1,233 @@
+#vanta-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: auto;
+}
+
+.z-1 {
+    z-index: 1 !important;
+}
+
+:root {
+    --bg-main: #0c0e14;
+    --card-bg: rgba(22, 26, 38, 0.7);
+    --card-border-top: rgba(255, 255, 255, 0.15);
+    --card-border-bottom: rgba(0, 0, 0, 0.4);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+
+    --shadow-3d-card:
+        0 20px 40px rgba(0, 0, 0, 0.6),
+        0 1px 0px var(--card-border-top) inset,
+        0 -1px 0px var(--card-border-bottom) inset;
+
+    --shadow-3d-btn:
+        0 6px 0px #4c1d95,
+        0 12px 20px rgba(124, 58, 237, 0.4);
+
+    --shadow-3d-btn-active:
+        0 2px 0px #4c1d95,
+        0 4px 10px rgba(124, 58, 237, 0.3);
+
+    --inset-shadow-3d:
+        inset 0 4px 8px rgba(0, 0, 0, 0.5),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.05);
+
+    --accent-gradient: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%);
+    --sec-btn-gradient: linear-gradient(180deg, #242938 0%, #161a26 100%);
+}
+
+[data-bs-theme="light"] {
+    --bg-main: #e2e8f0;
+    --card-bg: rgba(255, 255, 255, 0.75);
+    --card-border-top: rgba(255, 255, 255, 0.9);
+    --card-border-bottom: rgba(203, 213, 225, 0.8);
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+
+    --shadow-3d-card:
+        12px 12px 24px #cbd5e1,
+        -12px -12px 24px #ffffff,
+        0 1px 0px var(--card-border-top) inset;
+
+    --shadow-3d-btn:
+        0 6px 0px #4314d7,
+        0 10px 18px rgba(109, 40, 217, 0.25);
+
+    --shadow-3d-btn-active:
+        0 2px 0px #4314d7,
+        0 4px 8px rgba(109, 40, 217, 0.2);
+
+    --inset-shadow-3d:
+        inset 3px 3px 6px #cbd5e1,
+        inset -3px -3px 6px #ffffff;
+
+    --accent-gradient: linear-gradient(180deg, #7c3aed 0%, #5b21b6 100%);
+    --sec-btn-gradient: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+}
+
+body.bg-main {
+    background-color: var(--bg-main) !important;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    transition: background-color 0.4s ease;
+    overflow-x: hidden;
+}
+
+.font-heading {
+    font-family: 'Space Grotesk', sans-serif;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.glass-card {
+    background: var(--card-bg) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: none !important;
+    box-shadow: var(--shadow-3d-card) !important;
+    border-radius: 24px !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-2px);
+}
+
+.form-class-custom {
+    background: rgba(0, 0, 0, 0.25) !important;
+    box-shadow: var(--inset-shadow-3d) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    resize: none;
+    border-radius: 16px !important;
+    transition: all 0.3s ease;
+}
+
+.form-class-custom:focus {
+    outline: none !important;
+    box-shadow: var(--inset-shadow-3d), 0 0 0 3px rgba(139, 92, 246, 0.3) !important;
+}
+
+.prompt-chip {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: var(--text-secondary) !important;
+    font-size: 0.78rem;
+    padding: 4px 12px;
+    transition: all 0.2s ease !important;
+}
+
+.prompt-chip:hover {
+    background: rgba(139, 92, 246, 0.25) !important;
+    border-color: rgba(139, 92, 246, 0.5) !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+}
+
+select.form-class-custom {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2394a3b8' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    background-size: 16px 12px !important;
+}
+
+select.form-class-custom option {
+    background-color: #161a26;
+    color: #f8fafc;
+}
+
+[data-bs-theme="light"] select.form-class-custom option {
+    background-color: #ffffff;
+    color: #0f172a;
+}
+
+input[type="file"].form-class-custom::file-selector-button {
+    background: var(--sec-btn-gradient);
+    color: var(--text-primary);
+    border: 1px solid var(--card-border-top);
+    border-radius: 8px;
+    padding: 4px 12px;
+    margin-right: 12px;
+    cursor: pointer;
+}
+
+.preview-card {
+    transition: transform 0.2s ease;
+}
+
+.preview-card:hover {
+    transform: scale(1.05);
+}
+
+.btn-primary-gradient {
+    background: var(--accent-gradient) !important;
+    color: #ffffff !important;
+    border: none !important;
+    font-weight: 600;
+    box-shadow: var(--shadow-3d-btn) !important;
+    transform: translateY(-2px);
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.btn-primary-gradient:hover {
+    transform: translateY(-4px);
+    filter: brightness(1.1);
+}
+
+.btn-primary-gradient:active {
+    transform: translateY(2px) !important;
+    box-shadow: var(--shadow-3d-btn-active) !important;
+}
+
+.btn-outline-secondary {
+    background: var(--sec-btn-gradient) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--card-border-top) !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    transition: all 0.2s ease !important;
+}
+
+.btn-outline-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+    color: var(--text-primary) !important;
+}
+
+#image-container {
+    background: rgba(0, 0, 0, 0.2) !important;
+    box-shadow: var(--inset-shadow-3d) !important;
+    border-radius: 20px !important;
+}
+
+#generated-image {
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transform: scale(0.98);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+#generated-image:not(.d-none) {
+    transform: scale(1);
+}
+
+.backdrop-blur {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: rgba(12, 14, 20, 0.8) !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    transition: transform 0.2s ease;
+}
+
+.backdrop-blur:hover {
+    transform: translateY(-2px) scale(1.05);
+}
+
+.min-vh-50 {
+    min-height: 440px;
+}

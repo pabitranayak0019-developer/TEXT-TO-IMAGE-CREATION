@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visionary | AI Text-to-Image Generator</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-main text-body">
+
+    <!-- 3D Vanta Background Canvas Layer -->
+    <div id="vanta-bg"></div>
+
+    <div class="container py-4 min-vh-100 d-flex flex-column justify-content-between position-relative z-1" style="max-width: 850px;">
+
+        <!-- Header -->
+        <header class="d-flex justify-content-between align-items-center mb-4">
+            <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-stars fs-3 text-primary"></i>
+                <h1 class="h3 mb-0 fw-bold font-heading">AI IMAGE GENERATOR</h1>
+            </div>
+            <button id="theme-toggle" type="button" class="btn btn-outline-secondary rounded-circle d-flex align-items-center justify-content-center p-2" style="width: 42px; height: 42px;" title="Toggle Theme">
+                <i class="bi bi-sun-fill sun-icon"></i>
+                <i class="bi bi-moon-stars-fill moon-icon d-none"></i>
+            </button>
+        </header>
+
+        <main class="d-flex flex-column gap-4">
+            <!-- Input & Configuration Section -->
+            <section class="card glass-card border-0 rounded-4 shadow-lg p-4">
+
+                <!-- Reference Photo Upload Area -->
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <label for="image-upload" class="form-label text-secondary font-monospace small mb-0">REFERENCE PHOTOS (STYLE HINT)</label>
+                        <span id="upload-count" class="badge text-bg-secondary font-monospace d-none">0 photos</span>
+                    </div>
+
+                    <div class="d-flex gap-2 align-items-center">
+                        <input type="file" id="image-upload" class="form-control form-class-custom border-0 rounded-3 p-2" accept="image/*" multiple>
+                        <button id="remove-all-uploads-btn" class="btn btn-outline-danger rounded-3 d-none text-nowrap" type="button" title="Remove all photos">
+                            <i class="bi bi-trash3 me-1"></i> Clear All
+                        </button>
+                    </div>
+
+                    <div id="upload-preview-container" class="mt-3 d-flex flex-wrap gap-2 d-none"></div>
+                </div>
+
+                <!-- Prompt Input Area -->
+                <div class="mb-2">
+                    <label for="prompt" class="form-label text-secondary font-monospace small">DESCRIBE YOUR IMAGINATION</label>
+                    <textarea id="prompt" class="form-class-custom form-control border-0 rounded-3 p-3" rows="4" placeholder="Vector emblem logo with text &quot;SRINIX COLLEGE OF ENGINEERING&quot;, modern emblem, sharp typography..."></textarea>
+                </div>
+
+                <!-- Example Prompts Section -->
+                <div class="mb-3">
+                    <div class="text-secondary font-monospace small mb-2 opacity-75">TRY EXAMPLE PROMPTS:</div>
+                    <div class="d-flex flex-wrap gap-2" id="example-prompts">
+                        <button type="button" class="btn btn-sm btn-outline-light rounded-pill prompt-chip" data-prompt='Vector circular emblem logo with text "SRINIX COLLEGE OF ENGINEERING", sharp readable font, modern typography, white background'>
+                            <i class="bi bi-award me-1"></i> Srinix College Logo
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-light rounded-pill prompt-chip" data-prompt="A cinematic 3D render of a futuristic cyberpunk city with neon lighting, 8k resolution, photorealistic">
+                            <i class="bi bi-building me-1"></i> Cyberpunk City
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-light rounded-pill prompt-chip" data-prompt="A majestic lion wearing a golden royal crown, hyperrealistic studio portrait, 85mm lens, depth of field">
+                            <i class="bi bi-image me-1"></i> Royal Portrait
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-light rounded-pill prompt-chip" data-prompt='Minimalist vector seal badge with readable text "ENGINEERING STUDIO", dark theme, electric blue accents'>
+                            <i class="bi bi-cpu me-1"></i> Tech Badge
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Selectors: Dimension & Model Engine -->
+                <div class="row g-3 mb-4">
+                    <div class="col-12 col-md-6">
+                        <label for="dimension-select" class="form-label text-secondary font-monospace small">DIMENSION / ASPECT RATIO</label>
+                        <select id="dimension-select" class="form-class-custom form-select border-0 rounded-3 p-2 px-3">
+                            <option value="1024x1024" selected>1:1 Square (1024x1024)</option>
+                            <option value="1280x720">16:9 Landscape (1280x720)</option>
+                            <option value="720x1280">9:16 Portrait (720x1280)</option>
+                            <option value="1024x768">4:3 Standard (1024x768)</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="model-select" class="form-label text-secondary font-monospace small">BACKUP MODEL ENGINE</label>
+                        <select id="model-select" class="form-class-custom form-select border-0 rounded-3 p-2 px-3">
+                            <option value="flux" selected>Flux (Best for Text & Logos)</option>
+                            <option value="flux-realism">Flux Realism (Photorealistic)</option>
+                            <option value="flux-anime">Flux Anime (Artistic / Anime)</option>
+                            <option value="flux-3d">Flux 3D (3D Rendered)</option>
+                            <option value="turbo">Turbo (Fast Generation)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
+                    <div class="d-flex gap-2">
+                        <button id="clear-btn" type="button" class="btn btn-outline-secondary rounded-3 px-3">
+                            <i class="bi bi-trash3 me-1"></i> Clear Form
+                        </button>
+                        <button id="copy-btn" type="button" class="btn btn-outline-secondary rounded-3 px-3">
+                            <i class="bi bi-clipboard me-1"></i> Copy Prompt
+                        </button>
+                    </div>
+                    <button id="generate-btn" type="button" class="btn btn-primary-gradient rounded-3 px-4 py-2 d-flex align-items-center justify-content-center gap-2">
+                        <span class="btn-text">Generate Image</span>
+                        <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Output Section -->
+            <section class="card glass-card border-0 rounded-4 shadow-lg p-3 text-center position-relative min-vh-50 d-flex flex-column justify-content-center align-items-center">
+
+                <div id="image-container" class="w-100 h-100 d-flex justify-content-center align-items-center rounded-3 overflow-hidden position-relative">
+
+                    <div class="placeholder-box text-secondary py-5">
+                        <i class="bi bi-image fs-1 mb-2 d-block opacity-50"></i>
+                        <p class="mb-0">Your masterpiece will appear here</p>
+                    </div>
+
+                    <img id="generated-image" src="" alt="AI Output" class="img-fluid rounded-3 d-none w-100 object-fit-contain" style="max-height: 550px;">
+
+                    <div id="image-actions" class="position-absolute bottom-0 end-0 p-3 d-none">
+                        <button id="download-btn" type="button" class="btn btn-dark btn-sm rounded-pill backdrop-blur px-3 py-2 border border-secondary shadow">
+                            <i class="bi bi-download me-1"></i> Download
+                        </button>
+                    </div>
+                </div>
+
+                <div id="error-display" class="alert alert-danger border-danger-subtle d-flex align-items-center gap-2 mt-3 mb-0 w-100 d-none" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+                    <span id="error-text">Something went wrong. Please try again.</span>
+                </div>
+            </section>
+        </main>
+
+        <footer class="text-center text-secondary small py-3 mt-4">
+            <p class="mb-0">Powered by Gemini, Pollinations AI &amp; Vercel Serverless &bull; Creating the unseen</p>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
